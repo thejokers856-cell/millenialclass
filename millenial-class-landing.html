@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millenial Class — Belajar Bisnis Online dari HP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#03080f;
+  --bg2:#060f1e;
+  --bg3:#08152b;
+  --blue:#1a5fff;
+  --blue2:#3d7bff;
+  --blue3:#6fa3ff;
+  --blue4:#a8c8ff;
+  --glow:rgba(26,95,255,0.35);
+  --gold:#d4a843;
+  --gold2:#f0cb6a;
+  --white:#eef3ff;
+  --dim:rgba(238,243,255,0.65);
+  --muted:rgba(238,243,255,0.35);
+  --faint:rgba(238,243,255,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Syne',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--blue2);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s,opacity 0.15s;
+  transform:translate(-50%,-50%);
+}
+.cursor-trail{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(61,123,255,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.4s,opacity 0.4s;
+  transform:translate(-50%,-50%);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 6%;
+  background:rgba(3,8,15,0.7);
+  backdrop-filter:blur(24px);
+  border-bottom:0.5px solid rgba(61,123,255,0.12);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;font-weight:700;
+  letter-spacing:0.04em;
+  color:var(--white);
+}
+.logo span{color:var(--blue2)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav ul a{
+  text-decoration:none;font-size:0.8rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);transition:color 0.2s;
+}
+nav ul a:hover{color:var(--white)}
+.nav-cta{
+  text-decoration:none;
+  background:var(--blue);
+  color:var(--white)!important;
+  padding:0.6rem 1.5rem;
+  font-size:0.78rem!important;
+  letter-spacing:0.1em!important;
+  text-transform:uppercase!important;
+  border-radius:2px;
+  box-shadow:0 0 24px var(--glow);
+  transition:box-shadow 0.3s,transform 0.2s!important;
+}
+.nav-cta:hover{box-shadow:0 0 40px rgba(26,95,255,0.6)!important;transform:translateY(-1px)!important}
+
+/* ══ HERO ══ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:9rem 6% 5rem;
+  overflow:hidden;
+}
+
+/* Background grid */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(26,95,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(26,95,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);
+}
+
+/* Glow orbs */
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{
+  width:700px;height:700px;top:-200px;left:-100px;
+  background:radial-gradient(circle,rgba(26,95,255,0.13) 0%,transparent 65%);
+  animation:breathe 8s ease-in-out infinite alternate;
+}
+.orb2{
+  width:500px;height:500px;top:10%;right:-150px;
+  background:radial-gradient(circle,rgba(10,50,150,0.2) 0%,transparent 65%);
+  animation:breathe 11s ease-in-out infinite alternate-reverse;
+}
+.orb3{
+  width:400px;height:400px;bottom:-100px;left:30%;
+  background:radial-gradient(circle,rgba(26,95,255,0.1) 0%,transparent 65%);
+  animation:breathe 9s ease-in-out infinite alternate;
+}
+@keyframes breathe{
+  from{transform:scale(1);opacity:0.7}
+  to{transform:scale(1.2);opacity:1}
+}
+
+/* 3D CANVAS — hero right side */
+.hero-canvas{
+  position:absolute;right:-60px;top:50%;
+  transform:translateY(-50%);
+  width:600px;height:600px;
+  pointer-events:none;
+}
+canvas#c3d{width:100%;height:100%}
+
+/* Hero content */
+.hero-content{
+  position:relative;z-index:2;
+  max-width:600px;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:0.5px solid rgba(61,123,255,0.4);
+  padding:0.4rem 1rem;border-radius:100px;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--blue3);margin-bottom:2rem;
+  animation:fadeUp 0.7s ease both;
+}
+.pill-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue2);
+  animation:blink 2s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,5.5vw,4.6rem);
+  font-weight:900;
+  line-height:1.08;
+  margin-bottom:1.6rem;
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 .line2{
+  font-style:italic;font-weight:400;
+  color:var(--blue3);
+}
+.hero h1 .accent{
+  color:var(--gold2);
+  text-shadow:0 0 40px rgba(212,168,67,0.3);
+}
+
+.hero-desc{
+  font-size:1.05rem;line-height:1.8;
+  color:var(--dim);
+  margin-bottom:2.5rem;
+  max-width:480px;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+
+.price-tag{
+  display:flex;align-items:flex-end;gap:1rem;
+  margin-bottom:2.2rem;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.price-old{
+  font-size:1rem;color:var(--muted);
+  text-decoration:line-through;
+}
+.price-new{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.price-new sub{font-size:1rem;font-weight:400;vertical-align:bottom;color:var(--blue3)}
+.stock-badge{
+  background:rgba(255,60,60,0.12);
+  border:0.5px solid rgba(255,80,80,0.3);
+  color:#ff8080;
+  font-size:0.72rem;letter-spacing:0.1em;
+  padding:0.3rem 0.7rem;border-radius:2px;
+  align-self:center;
+}
+
+.cta-group{
+  display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  text-decoration:none;
+  background:var(--blue);color:var(--white);
+  padding:1.1rem 2.4rem;border-radius:3px;
+  font-size:0.9rem;font-weight:500;letter-spacing:0.06em;
+  box-shadow:0 0 50px var(--glow),0 0 100px rgba(26,95,255,0.15);
+  transition:transform 0.2s,box-shadow 0.3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+  transform:translateX(-100%);transition:transform 0.6s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 70px rgba(26,95,255,0.6),0 0 120px rgba(26,95,255,0.2)}
+.btn-primary:hover::after{transform:translateX(100%)}
+.arrow{font-size:1.1rem}
+
+.btn-ghost{
+  font-size:0.85rem;color:var(--dim);
+  text-decoration:none;
+  border-bottom:0.5px solid rgba(238,243,255,0.25);
+  padding-bottom:2px;
+  transition:color 0.2s,border-color 0.2s;
+}
+.btn-ghost:hover{color:var(--white);border-color:var(--white)}
+
+.hero-note{
+  margin-top:1.2rem;font-size:0.75rem;
+  color:var(--muted);letter-spacing:0.05em;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);animation:fadeUp 0.7s 1s ease both;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(61,123,255,0.5),transparent);
+  animation:scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  50.01%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* ══ STATS ══ */
+.stats{
+  position:relative;z-index:2;
+  border-top:0.5px solid rgba(61,123,255,0.1);
+  border-bottom:0.5px solid rgba(61,123,255,0.1);
+  background:rgba(6,15,30,0.7);
+  backdrop-filter:blur(10px);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat{
+  padding:2.2rem;text-align:center;
+  border-right:0.5px solid rgba(61,123,255,0.1);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:700;
+  color:var(--blue2);line-height:1;
+  display:block;margin-bottom:0.4rem;
+}
+.stat-l{
+  font-size:0.72rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* ══ SECTION BASE ══ */
+.section{position:relative;z-index:2;padding:7rem 6%}
+.s-label{
+  font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--blue2);margin-bottom:0.8rem;
+}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:700;line-height:1.15;
+  margin-bottom:1rem;
+}
+.s-sub{font-size:1rem;line-height:1.8;color:var(--dim);max-width:520px}
+
+/* ══ PAIN → SOLUTION ══ */
+.pain-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.pain-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;margin-top:4rem;align-items:start;
+}
+.pain-list{display:flex;flex-direction:column;gap:1rem}
+.pain-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem 1.4rem;
+  background:rgba(255,60,60,0.04);
+  border:0.5px solid rgba(255,80,80,0.12);
+  border-radius:3px;
+  transition:border-color 0.3s;
+}
+.pain-item:hover{border-color:rgba(255,80,80,0.28)}
+.pain-icon{font-size:1.1rem;margin-top:1px;flex-shrink:0}
+.pain-item p{font-size:0.9rem;line-height:1.65;color:var(--dim)}
+.pain-item strong{color:var(--white);font-weight:500}
+
+.sol-list{display:flex;flex-direction:column;gap:1rem}
+.sol-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem 1.4rem;
+  background:rgba(26,95,255,0.05);
+  border:0.5px solid rgba(61,123,255,0.18);
+  border-radius:3px;
+  transition:border-color 0.3s,background 0.3s;
+}
+.sol-item:hover{border-color:rgba(61,123,255,0.45);background:rgba(26,95,255,0.09)}
+.sol-icon{font-size:1.1rem;color:var(--blue2);margin-top:1px;flex-shrink:0}
+.sol-item p{font-size:0.9rem;line-height:1.65;color:var(--dim)}
+.sol-item strong{color:var(--white);font-weight:500}
+
+/* ══ WHAT YOU GET ══ */
+.get-section{background:var(--bg2)}
+.get-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:4rem;
+}
+.get-card{
+  background:rgba(6,15,30,0.8);
+  border:0.5px solid rgba(61,123,255,0.15);
+  border-radius:4px;
+  padding:2rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.get-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue2),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.get-card:hover{transform:translateY(-6px);border-color:rgba(61,123,255,0.4)}
+.get-card:hover::before{opacity:1}
+.get-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:900;
+  color:rgba(61,123,255,0.12);
+  line-height:1;margin-bottom:0.8rem;
+  display:block;
+}
+.get-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;
+  margin-bottom:0.6rem;color:var(--white);
+}
+.get-card p{font-size:0.87rem;line-height:1.7;color:var(--dim)}
+
+/* ══ BISNIS MODEL ══ */
+.model-section{background:var(--bg)}
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:4rem}
+.model-card{
+  border:0.5px solid rgba(61,123,255,0.2);
+  border-radius:4px;padding:2.5rem;
+  background:rgba(6,15,30,0.6);
+  position:relative;overflow:hidden;
+  transition:transform 0.3s;
+}
+.model-card.featured{
+  border-color:rgba(61,123,255,0.5);
+  background:rgba(10,25,60,0.7);
+  box-shadow:0 0 60px rgba(26,95,255,0.1);
+}
+.model-card:hover{transform:translateY(-4px)}
+.model-tag{
+  display:inline-block;
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--blue3);
+  border:0.5px solid rgba(61,123,255,0.3);
+  padding:0.25rem 0.7rem;border-radius:2px;
+  margin-bottom:1.2rem;
+}
+.model-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;
+  margin-bottom:0.8rem;
+}
+.model-card p{font-size:0.9rem;line-height:1.75;color:var(--dim);margin-bottom:1.5rem}
+.model-steps{display:flex;flex-direction:column;gap:0.5rem}
+.model-step{
+  display:flex;align-items:center;gap:0.7rem;
+  font-size:0.85rem;color:var(--dim);
+}
+.model-step-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--blue2);flex-shrink:0;
+}
+
+/* ══ WHO FOR ══ */
+.who-section{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.who-card{
+  text-align:center;padding:2.5rem 1.5rem;
+  background:rgba(6,15,30,0.6);
+  border:0.5px solid rgba(61,123,255,0.15);
+  border-radius:4px;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.who-card:hover{transform:translateY(-5px);border-color:rgba(61,123,255,0.4)}
+.who-emoji{font-size:2.5rem;display:block;margin-bottom:1rem}
+.who-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;margin-bottom:0.6rem;
+}
+.who-card p{font-size:0.87rem;line-height:1.7;color:var(--dim)}
+
+/* ══ PRICING ══ */
+.price-section{background:var(--bg2);text-align:center}
+.price-section .s-title{margin:0 auto 0.8rem}
+.price-section .s-sub{margin:0 auto 4rem}
+.price-cards{
+  display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;
+}
+.pc{
+  width:280px;
+  background:rgba(6,15,30,0.8);
+  border:0.5px solid rgba(61,123,255,0.2);
+  border-radius:4px;padding:2.5rem 2rem;
+  text-align:center;
+  transition:transform 0.3s;
+}
+.pc.star{
+  border-color:rgba(61,123,255,0.6);
+  box-shadow:0 0 80px rgba(26,95,255,0.15);
+  transform:scale(1.04);
+}
+.pc:hover{transform:scale(1.06) translateY(-4px)}
+.pc.star:hover{transform:scale(1.07) translateY(-4px)}
+.pc-badge{
+  display:inline-block;
+  background:var(--blue);color:var(--white);
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.3rem 1rem;border-radius:100px;
+  margin-bottom:1.5rem;
+}
+.pc-tier{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.pc-old{font-size:0.9rem;color:var(--muted);text-decoration:line-through;margin-bottom:0.3rem}
+.pc-price{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:700;color:var(--white);line-height:1;
+}
+.pc-price sub{font-size:1rem;font-weight:300;color:var(--blue3);vertical-align:bottom}
+.pc-note{font-size:0.75rem;color:var(--muted);margin:0.4rem 0 1.5rem}
+.pc-div{height:0.5px;background:rgba(61,123,255,0.15);margin:1.2rem 0}
+.pc-list{list-style:none;text-align:left;font-size:0.85rem;color:var(--dim);line-height:1.9}
+.pc-list li{display:flex;align-items:flex-start;gap:0.5rem}
+.pc-list li::before{content:'✦';color:var(--blue2);font-size:0.55rem;margin-top:5px;flex-shrink:0}
+.pc-cta{
+  display:block;text-decoration:none;margin-top:2rem;
+  padding:0.9rem;border-radius:2px;
+  font-size:0.85rem;font-weight:500;letter-spacing:0.06em;
+  transition:all 0.2s;
+}
+.pc-cta.solid{
+  background:var(--blue);color:var(--white);
+  box-shadow:0 0 30px var(--glow);
+}
+.pc-cta.solid:hover{box-shadow:0 0 50px rgba(26,95,255,0.6)}
+.pc-cta.outline{
+  border:0.5px solid rgba(61,123,255,0.35);color:var(--dim);
+}
+.pc-cta.outline:hover{border-color:rgba(61,123,255,0.6);color:var(--white)}
+
+/* ══ TIMELINE / STEPS ══ */
+.steps-section{background:var(--bg)}
+.steps-wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:4rem;position:relative;
+}
+.steps-wrap::before{
+  content:'';position:absolute;
+  top:24px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(61,123,255,0.3),transparent);
+}
+.step-box{text-align:center;padding:0 1.2rem}
+.step-circle{
+  width:48px;height:48px;border-radius:50%;
+  border:0.5px solid rgba(61,123,255,0.4);
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;color:var(--blue2);
+  position:relative;z-index:1;
+}
+.step-box h4{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;
+  margin-bottom:0.5rem;color:var(--white);
+}
+.step-box p{font-size:0.82rem;line-height:1.65;color:var(--dim)}
+
+/* ══ TESTIMONIAL / EMOTIONAL ══ */
+.emo-section{
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.emo-section::before{
+  content:'"';
+  position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  font-family:'Playfair Display',serif;
+  font-size:30rem;font-weight:900;
+  color:rgba(26,95,255,0.04);
+  line-height:1;pointer-events:none;
+  user-select:none;
+}
+.emo-section .s-title{margin:0 auto 1rem}
+.emo-section .s-sub{margin:0 auto 4rem}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;text-align:left;
+}
+.testi{
+  padding:2rem;
+  background:rgba(6,15,30,0.7);
+  border:0.5px solid rgba(61,123,255,0.15);
+  border-radius:4px;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.testi:hover{transform:translateY(-4px);border-color:rgba(61,123,255,0.35)}
+.testi-quote{
+  font-size:0.95rem;line-height:1.75;
+  color:var(--dim);margin-bottom:1.5rem;
+  font-style:italic;
+}
+.testi-author{display:flex;align-items:center;gap:0.8rem}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),rgba(26,95,255,0.3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;color:var(--white);
+  font-family:'Playfair Display',serif;flex-shrink:0;
+}
+.testi-name{font-size:0.85rem;font-weight:500;color:var(--white)}
+.testi-role{font-size:0.75rem;color:var(--muted)}
+
+/* ══ FINAL CTA ══ */
+.final-cta{
+  background:var(--bg);
+  text-align:center;
+  padding:8rem 6%;
+  position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;
+  width:800px;height:800px;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(26,95,255,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.final-cta .s-title{font-size:clamp(2rem,4vw,3.5rem);margin:0 auto 1rem}
+.final-cta .s-sub{margin:0 auto 3rem}
+.final-cta .btn-primary{font-size:1rem;padding:1.3rem 3rem}
+.urgency{
+  margin-top:1.5rem;
+  font-size:0.8rem;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+}
+.urgency-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#ff5050;animation:blink 1.2s ease infinite;
+}
+
+/* ══ FOOTER ══ */
+footer{
+  background:rgba(3,8,15,0.95);
+  border-top:0.5px solid rgba(61,123,255,0.1);
+  padding:2rem 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--white);
+}
+.footer-logo span{color:var(--blue2)}
+footer p{font-size:0.75rem;color:var(--muted)}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s,transform 0.7s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+@media(max-width:900px){
+  .hero-canvas{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pain-grid,.model-grid,.get-grid,.who-grid,.testi-grid{grid-template-columns:1fr}
+  .steps-wrap{grid-template-columns:repeat(2,1fr)}
+  .steps-wrap::before{display:none}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-trail" id="trail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Millenial<span>Class</span></div>
+  <ul>
+    <li><a href="#untuk-siapa">Untuk Siapa</a></li>
+    <li><a href="#bisnis">Model Bisnis</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="https://lynk.id/mfathanra/d23l2n6m677p" class="nav-cta">Join Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- 3D Canvas -->
+  <div class="hero-canvas">
+    <canvas id="c3d"></canvas>
+  </div>
+
+  <div class="hero-content">
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Komunitas Edukasi Bisnis Online
+    </div>
+
+    <h1>
+      HP-mu Bisa Jadi<br>
+      <span class="line2">Mesin Penghasil</span><br>
+      <span class="accent">Uang Nyata</span>
+    </h1>
+
+    <p class="hero-desc">
+      Masih scroll tanpa hasil? Di <strong>Millenial Class</strong>, kamu belajar cara membangun bisnis online dari nol — langsung dari HP, tanpa stok barang, tanpa modal besar, tanpa ribet.
+    </p>
+
+    <div class="price-tag">
+      <span class="price-old">IDR 269.000</span>
+      <span class="price-new"><sub>IDR </sub>59.000</span>
+      <span class="stock-badge">🔥 142 Slot Tersisa</span>
+    </div>
+
+    <div class="cta-group">
+      <a href="https://lynk.id/mfathanra/d23l2n6m677p" class="btn-primary">
+        Gas Join Sekarang <span class="arrow">→</span>
+      </a>
+      <a href="#bisnis" class="btn-ghost">Pelajari Dulu</a>
+    </div>
+
+    <p class="hero-note">✦ Investasi 1x · Akses Selamanya · Anti-Boncos</p>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat">
+    <span class="stat-n">59K</span>
+    <span class="stat-l">Harga Investasi</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">142</span>
+    <span class="stat-l">Slot Tersisa</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">0</span>
+    <span class="stat-l">Stok Barang Dibutuhkan</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">∞</span>
+    <span class="stat-l">Potensi Penghasilan</span>
+  </div>
+</div>
+
+<!-- PAIN → SOLUTION -->
+<section class="section pain-section">
+  <div class="s-label reveal">Kenali dirimu</div>
+  <h2 class="s-title reveal">Capek Scroll Tanpa Hasil?</h2>
+  <p class="s-sub reveal">Kita semua pernah ada di sana. Lihat orang lain sukses dari bisnis online, tapi nggak tahu harus mulai dari mana.</p>
+
+  <div class="pain-grid">
+    <div class="pain-list">
+      <div class="s-label reveal" style="margin-top:2rem">Masalah yang kamu rasakan</div>
+      <div class="pain-item reveal">
+        <span class="pain-icon">😤</span>
+        <p><strong>Bingung mau mulai dari mana</strong> — terlalu banyak info di internet, nggak tahu mana yang beneran works</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-1">
+        <span class="pain-icon">💸</span>
+        <p><strong>Modal terbatas</strong> — pengen bisnis tapi nggak punya uang buat beli stok atau sewa tempat</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-2">
+        <span class="pain-icon">😰</span>
+        <p><strong>Takut rugi dan gagal</strong> — udah pernah coba tapi nggak ada hasilnya, bikin down</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-3">
+        <span class="pain-icon">🕐</span>
+        <p><strong>Nggak ada waktu</strong> — masih kuliah, kerja, atau ngurus rumah tangga, susah bagi waktu</p>
+      </div>
+    </div>
+
+    <div class="sol-list">
+      <div class="s-label reveal" style="margin-top:2rem">Yang kamu dapatkan di sini</div>
+      <div class="sol-item reveal">
+        <span class="sol-icon">🎯</span>
+        <p><strong>Panduan step-by-step yang jelas</strong> — bukan teori, langsung praktik dari hari pertama</p>
+      </div>
+      <div class="sol-item reveal reveal-delay-1">
+        <span class="sol-icon">💡</span>
+        <p><strong>Bisnis tanpa modal besar</strong> — cukup HP & koneksi internet, udah bisa mulai</p>
+      </div>
+      <div class="sol-item reveal reveal-delay-2">
+        <span class="sol-icon">🛡️</span>
+        <p><strong>Risiko minim</strong> — model bisnis yang sudah terbukti, bukan eksperimen</p>
+      </div>
+      <div class="sol-item reveal reveal-delay-3">
+        <span class="sol-icon">⚡</span>
+        <p><strong>Fleksibel kapan saja</strong> — bisa dijalankan sambil kuliah, kerja, atau di rumah</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section get-section">
+  <div class="s-label reveal">Isi program</div>
+  <h2 class="s-title reveal">Semua Yang Kamu Butuhkan<br>Ada Di Sini</h2>
+  <p class="s-sub reveal">Satu investasi, akses ke semua materi dan komunitas yang bikin kamu berkembang.</p>
+
+  <div class="get-grid">
+    <div class="get-card reveal">
+      <span class="get-num">01</span>
+      <h3>Database Supplier</h3>
+      <p>Akses database supplier terpercaya yang langsung bisa kamu gunakan untuk mulai jualan online hari ini juga.</p>
+    </div>
+    <div class="get-card reveal reveal-delay-1">
+      <span class="get-num">02</span>
+      <h3>Bimbingan Bisnis Online</h3>
+      <p>Materi lengkap cara menjalankan bisnis online — dari konten, closing, hingga scale up penghasilan kamu.</p>
+    </div>
+    <div class="get-card reveal reveal-delay-2">
+      <span class="get-num">03</span>
+      <h3>Komunitas Aktif</h3>
+      <p>Masuk grup utama bersama ratusan member. Belajar bareng, sharing pengalaman, dan saling support.</p>
+    </div>
+    <div class="get-card reveal">
+      <span class="get-num">04</span>
+      <h3>Mentor & Support</h3>
+      <p>Ada mentor yang siap bantu kamu dari nol. Nggak ada pertanyaan bodoh — semua disambut di sini.</p>
+    </div>
+    <div class="get-card reveal reveal-delay-1">
+      <span class="get-num">05</span>
+      <h3>Model Bisnis Rekrutmen</h3>
+      <p>Ajak orang join dan kamu dapat komisi langsung. Semakin aktif, semakin besar penghasilan kamu.</p>
+    </div>
+    <div class="get-card reveal reveal-delay-2">
+      <span class="get-num">06</span>
+      <h3>Update Materi Selamanya</h3>
+      <p>Bayar sekali, akses selamanya. Materi terus diperbarui mengikuti tren bisnis digital terkini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BISNIS MODEL -->
+<section class="section model-section" id="bisnis">
+  <div class="s-label reveal">2 jalur cuan</div>
+  <h2 class="s-title reveal">Pilih Cara Kamu<br>Menghasilkan Uang</h2>
+  <p class="s-sub reveal">Di Millenial Class, ada dua model bisnis yang bisa kamu jalankan — atau bahkan keduanya sekaligus.</p>
+
+  <div class="model-grid">
+    <div class="model-card featured reveal">
+      <span class="model-tag">Paling Populer</span>
+      <h3>Model Rekrutmen</h3>
+      <p>Ajak orang join Millenial Class lewat kamu. Setiap member yang join, untungnya langsung masuk kantong kamu. Promosi di mana saja — Instagram, TikTok, WhatsApp, YouTube.</p>
+      <div class="model-steps">
+        <div class="model-step"><div class="model-step-dot"></div>Promosi konten di sosmed</div>
+        <div class="model-step"><div class="model-step-dot"></div>Dapat calon member yang tertarik</div>
+        <div class="model-step"><div class="model-step-dot"></div>Transaksi, untung langsung ke kamu</div>
+        <div class="model-step"><div class="model-step-dot"></div>Scale dengan lebih banyak konten</div>
+      </div>
+    </div>
+    <div class="model-card reveal reveal-delay-1">
+      <span class="model-tag">Fleksibel</span>
+      <h3>Model Online Shop</h3>
+      <p>Manfaatkan database supplier untuk jual produk secara online. Pilih jadi dropshipper, reseller, agen, atau affiliate sesuai kemampuan dan modal kamu.</p>
+      <div class="model-steps">
+        <div class="model-step"><div class="model-step-dot"></div>Pilih produk dari database supplier</div>
+        <div class="model-step"><div class="model-step-dot"></div>Pasarkan di marketplace / sosmed</div>
+        <div class="model-step"><div class="model-step-dot"></div>Order masuk, supplier kirim langsung</div>
+        <div class="model-step"><div class="model-step-dot"></div>Kamu dapat selisih harga / komisi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="section steps-section">
+  <div class="s-label reveal">Alur bergabung</div>
+  <h2 class="s-title reveal">4 Langkah Mulai<br>Bisnis Online-mu</h2>
+
+  <div class="steps-wrap">
+    <div class="step-box reveal">
+      <div class="step-circle">01</div>
+      <h4>Bayar & Join</h4>
+      <p>Pilih paket, selesaikan transaksi, dan kamu langsung masuk ke bimbingan eksklusif.</p>
+    </div>
+    <div class="step-box reveal reveal-delay-1">
+      <div class="step-circle">02</div>
+      <h4>Ikuti Bimbingan</h4>
+      <p>Pelajari materi bisnis online secara praktis — dari dasar sampai bisa langsung action.</p>
+    </div>
+    <div class="step-box reveal reveal-delay-2">
+      <div class="step-circle">03</div>
+      <h4>Masuk Grup Utama</h4>
+      <p>Selesai bimbingan, kamu otomatis masuk komunitas dan bisa mulai bisnis kamu.</p>
+    </div>
+    <div class="step-box reveal reveal-delay-3">
+      <div class="step-circle">04</div>
+      <h4>Mulai Cuan</h4>
+      <p>Jalankan bisnis rekrutmen atau online shop, dan mulai hasilkan uang dari HP kamu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- UNTUK SIAPA -->
+<section class="section who-section" id="untuk-siapa">
+  <div class="s-label reveal">Cocok untuk</div>
+  <h2 class="s-title reveal">Ini Untuk Kamu Yang...</h2>
+  <p class="s-sub reveal">Nggak perlu background bisnis atau pengalaman apapun. Yang penting mau belajar dan action.</p>
+
+  <div class="who-grid">
+    <div class="who-card reveal">
+      <span class="who-emoji">🎓</span>
+      <h3>Pelajar & Mahasiswa</h3>
+      <p>Pengen uang jajan tambahan tapi waktu terbatas? Bisnis ini bisa dijalankan di sela-sela kuliah dan belajar.</p>
+    </div>
+    <div class="who-card reveal reveal-delay-1">
+      <span class="who-emoji">🏠</span>
+      <h3>Ibu Rumah Tangga</h3>
+      <p>Mau punya penghasilan sendiri tanpa harus ninggalin keluarga? Ini solusinya — dari rumah, dari HP.</p>
+    </div>
+    <div class="who-card reveal reveal-delay-2">
+      <span class="who-emoji">💼</span>
+      <h3>Karyawan</h3>
+      <p>Gaji pas-pasan tapi pengeluaran makin banyak? Jadikan bisnis ini penghasilan tambahan yang menjanjikan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section emo-section">
+  <div class="s-label reveal">Kata mereka</div>
+  <h2 class="s-title reveal">Mereka Sudah Buktikan,<br>Sekarang Giliran Kamu</h2>
+  <p class="s-sub reveal">Ribuan member sudah merasakan manfaatnya. Ini bukan sulap — ini hasil dari belajar dan action nyata.</p>
+
+  <div class="testi-grid">
+    <div class="testi reveal">
+      <p class="testi-quote">"Awalnya skeptis, tapi setelah join ternyata materinya beneran praktikal. Bulan pertama udah balik modal berkali-kali lipat dari rekrut member."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Andi, 21 tahun</div>
+          <div class="testi-role">Mahasiswa Semester 5</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal reveal-delay-1">
+      <p class="testi-quote">"Saya ibu rumah tangga, nggak ngerti bisnis online sama sekali. Tapi dengan bimbingan di sini, sekarang saya udah bisa hasilkan 500 ribu lebih per minggu."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Rina, 32 tahun</div>
+          <div class="testi-role">Ibu Rumah Tangga</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal reveal-delay-2">
+      <p class="testi-quote">"Kerja kantoran 8 jam sehari, tapi penghasilan dari MC udah hampir nyamain gaji bulanan. Worth it banget investasinya."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">D</div>
+        <div>
+          <div class="testi-name">Dimas, 27 tahun</div>
+          <div class="testi-role">Karyawan Swasta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section price-section" id="harga">
+  <div class="s-label reveal">Investasi sekali seumur hidup</div>
+  <h2 class="s-title reveal">Pilih Paketmu,<br>Mulai Hari Ini</h2>
+  <p class="s-sub reveal">Harga yang kamu lihat adalah harga terbaik yang ada. Jangan sampai ketinggalan.</p>
+
+  <div class="price-cards">
+    <div class="pc reveal">
+      <div class="pc-tier">Paket Hemat</div>
+      <div class="pc-old">IDR 269.000</div>
+      <div class="pc-price"><sub>IDR </sub>50.000</div>
+      <div class="pc-note">Bayar sekali, akses selamanya</div>
+      <div class="pc-div"></div>
+      <ul class="pc-list">
+        <li>Akses materi bisnis online</li>
+        <li>Database supplier</li>
+        <li>Masuk grup utama</li>
+        <li>Bisa jalankan model rekrutmen</li>
+      </ul>
+      <a href="https://lynk.id/mfathanra/d23l2n6m677p" class="pc-cta outline">Pilih Paket Ini</a>
+    </div>
+
+    <div class="pc star reveal reveal-delay-1">
+      <div class="pc-badge">⭐ Paling Laku</div>
+      <div class="pc-tier">Paket Terbaik</div>
+      <div class="pc-old">IDR 269.000</div>
+      <div class="pc-price"><sub>IDR </sub>59.000</div>
+      <div class="pc-note">Bayar sekali, akses selamanya</div>
+      <div class="pc-div"></div>
+      <ul class="pc-list">
+        <li>Semua fitur Paket Hemat</li>
+        <li>Bimbingan intensif langsung</li>
+        <li>Support mentor prioritas</li>
+        <li>Update materi selamanya</li>
+        <li>Komunitas aktif & networking</li>
+      </ul>
+      <a href="https://lynk.id/mfathanra/d23l2n6m677p" class="pc-cta solid">Join Sekarang →</a>
+    </div>
+
+    <div class="pc reveal reveal-delay-2">
+      <div class="pc-tier">Paket Agen</div>
+      <div class="pc-old">IDR 269.000</div>
+      <div class="pc-price"><sub>IDR </sub>150.000</div>
+      <div class="pc-note">Komisi lebih besar per member</div>
+      <div class="pc-div"></div>
+      <ul class="pc-list">
+        <li>Semua fitur Paket Terbaik</li>
+        <li>Margin lebih tinggi per rekrut</li>
+        <li>Akses tools & template konten</li>
+        <li>Badge leader eksklusif</li>
+      </ul>
+      <a href="https://lynk.id/mfathanra/d23l2n6m677p" class="pc-cta outline">Pilih Paket Ini</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="s-label reveal">Jangan tunggu besok</div>
+  <h2 class="s-title reveal">Slot Terbatas.<br>Keputusanmu Menentukan.</h2>
+  <p class="s-sub reveal">142 slot masih tersedia hari ini. Besok bisa jadi lebih sedikit — atau sudah habis. Kamu yang pilih: tetap jadi penonton, atau mulai action sekarang.</p>
+
+  <a href="https://lynk.id/mfathanra/d23l2n6m677p" class="btn-primary reveal" style="font-size:1rem;padding:1.3rem 3rem">
+    Gas Join Millenial Class Sekarang →
+  </a>
+
+  <div class="urgency reveal">
+    <div class="urgency-dot"></div>
+    <span>142 orang sudah mengincar slot yang sama seperti kamu</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Millenial<span>Class</span></div>
+  <p>© 2025 Millenial Class. Semua hak dilindungi.</p>
+  <p style="font-size:0.7rem;color:var(--muted);max-width:300px;text-align:right">
+    Disclaimer: Penghasilan setiap member berbeda-beda, tergantung kerja keras masing-masing.
+  </p>
+</footer>
+
+<script>
+// Custom Cursor
+const cur = document.getElementById('cur');
+const trail = document.getElementById('trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animTrail(){
+  tx+=(mx-tx)*0.12;ty+=(my-ty)*0.12;
+  trail.style.left=tx+'px';trail.style.top=ty+'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.12});
+reveals.forEach(el=>obs.observe(el));
+
+// 3D Canvas — rotating icosahedron/diamond shape
+const canvas=document.getElementById('c3d');
+if(canvas){
+  const ctx=canvas.getContext('2d');
+  canvas.width=600;canvas.height=600;
+  const W=600,H=600,cx=W/2,cy=H/2;
+
+  // Generate icosahedron vertices
+  const phi=(1+Math.sqrt(5))/2;
+  const verts=[
+    [-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],
+    [0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],
+    [phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]
+  ].map(v=>{const l=Math.sqrt(v[0]**2+v[1]**2+v[2]**2);return v.map(x=>x/l*130)});
+
+  const faces=[
+    [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+    [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+    [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+    [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
+  ];
+
+  let angle=0;
+  function project([x,y,z]){
+    const fov=500,d=fov/(fov+z);
+    return[cx+x*d,cy+y*d,d];
+  }
+  function rotateY([x,y,z],a){return[x*Math.cos(a)-z*Math.sin(a),y,x*Math.sin(a)+z*Math.cos(a)]}
+  function rotateX([x,y,z],a){return[x,y*Math.cos(a)-z*Math.sin(a),y*Math.sin(a)+z*Math.cos(a)]}
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    angle+=0.004;
+    const rotated=verts.map(v=>rotateX(rotateY(v,angle),angle*0.4));
+    const projected=rotated.map(project);
+
+    // Sort faces by depth
+    const sorted=[...faces].sort((a,b)=>{
+      const za=(rotated[a[0]][2]+rotated[a[1]][2]+rotated[a[2]][2])/3;
+      const zb=(rotated[b[0]][2]+rotated[b[1]][2]+rotated[b[2]][2])/3;
+      return za-zb;
+    });
+
+    sorted.forEach(f=>{
+      const [p0,p1,p2]=f.map(i=>projected[i]);
+      const z=(rotated[f[0]][2]+rotated[f[1]][2]+rotated[f[2]][2])/3;
+      const norm=(z+130)/260;
+
+      ctx.beginPath();
+      ctx.moveTo(p0[0],p0[1]);
+      ctx.lineTo(p1[0],p1[1]);
+      ctx.lineTo(p2[0],p2[1]);
+      ctx.closePath();
+
+      const alpha=0.03+norm*0.08;
+      ctx.fillStyle=`rgba(26,95,255,${alpha})`;
+      ctx.fill();
+      ctx.strokeStyle=`rgba(61,123,255,${0.15+norm*0.25})`;
+      ctx.lineWidth=0.8;
+      ctx.stroke();
+    });
+
+    // Glow dots at vertices
+    projected.forEach(([x,y,d])=>{
+      ctx.beginPath();
+      ctx.arc(x,y,2*d,0,Math.PI*2);
+      ctx.fillStyle=`rgba(111,163,255,${0.3*d})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
